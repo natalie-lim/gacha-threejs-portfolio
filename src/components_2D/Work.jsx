@@ -1,3 +1,4 @@
+import googleLogo from "../assets/Google.png";
 import carpenterLogo from "../assets/carpenter.png";
 import upaheadLogo from "../assets/upahead.png";
 import pennLogo from "../assets/penn.png";
@@ -5,10 +6,18 @@ import whartonLogo from "../assets/wharton.png";
 
 const WORK_EXPERIENCE = [
   {
+    title: "Software Engineering Intern",
+    company: "Google",
+    location: "New York City",
+    dates: "Incoming Summer 2027",
+    logo: googleLogo,
+    bullets: ["Fabric availability in Tech Infrastructure"],
+  },
+  {
     title: "Machine Learning Engineering Intern",
     company: "Carpenter Technology",
     location: "Reading, PA",
-    dates: "May 2026 – Present",
+    dates: "May 2026 – August 2026",
     logo: carpenterLogo,
     bullets: [
       "Built an end-to-end defect classification pipeline from raw sensor data to production predictions (XGBoost, scikit-learn), reaching 97% accuracy with minimal existing tooling available",
