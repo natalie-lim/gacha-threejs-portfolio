@@ -5,6 +5,7 @@ import GridOverlay from "./components_2D/GridOverlay";
 import About from "./components_2D/About";
 import Gacha from "./components_3D/gacha";
 import WorkPage from "./components_2D/WorkPage";
+import ProjectsPage from "./components_2D/ProjectsPage";
 
 function App() {
   const [isWelcome, setIsWelcome] = useState(true);
@@ -39,6 +40,7 @@ function App() {
               )}
             {view === "about" && <About />}
             {view === "work" && <WorkPage />}
+            {view === "projects" && <ProjectsPage />}
             {(view === "home" || view === "gacha") && (
                   <div className="flex flex-col items-center justify-center">
                     <Gacha
@@ -56,6 +58,7 @@ function App() {
             onGacha={() => setView("gacha")}
             onAbout={() => setView("about")}
             onWork={() => setView("work")}
+            onProjects={() => setView("projects")}
           />
         </div>
       )}
