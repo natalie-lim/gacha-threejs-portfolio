@@ -6,6 +6,8 @@ Built by [Natalie Lim](https://www.linkedin.com/in/natalie-lim1906/) — CS & AI
 
 **🔗 Live demo: [gacha-liard-seven.vercel.app](https://gacha-liard-seven.vercel.app/)**
 
+The Projects page is available directly at [/projects](https://gacha-liard-seven.vercel.app/projects).
+
 ## Features
 
 - **3D gacha machine** — modeled at runtime with CSG (constructive solid geometry) boolean operations: the cabinet, dome, coin slot, and dispenser chute are all boxes/cylinders combined and cut from one another rather than pre-made assets.

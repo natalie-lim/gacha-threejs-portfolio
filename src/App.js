@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import Welcome from "./components_3D/welcome";
 import Nav from "./components_2D/Navigation";
 import GridOverlay from "./components_2D/GridOverlay";
@@ -8,13 +9,19 @@ import WorkPage from "./components_2D/WorkPage";
 import ProjectsPage from "./components_2D/ProjectsPage";
 
 function App() {
-  const [isWelcome, setIsWelcome] = useState(true);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isProjectsRoute = location.pathname.replace(/\/$/, "") === "/projects";
+  const [isWelcome, setIsWelcome] = useState(() => !isProjectsRoute);
   const [view, setView] = useState("home");
 
   useEffect(() => {
+    if (isProjectsRoute) return undefined;
     const timer = setTimeout(() => setIsWelcome(false), 3500);
     return () => clearTimeout(timer);
-  }, []);
+  }, [isProjectsRoute]);
+
+  const activeView = isProjectsRoute ? "projects" : view;
 
   // w-full, not w-screen: 100vw includes the scrollbar's width, which is itself
   // enough to make the page scroll sideways once the content is tall.
@@ -28,37 +35,38 @@ function App() {
           {/* Below md the row becomes a column, so the gacha machine lands
               under the heading instead of squeezing in beside it. */}
           <div className="flex flex-col md:flex-row justify-between items-center gap-10 px-6 py-20 md:p-24">
-            {view === "home" && (
-                <div className="space-y-6">
-                  <p className="text-[#0e4749] font-bold text-4xl sm:text-5xl md:text-7xl">
-                    nat's gacha machine!{" "}
-                  </p>
-                  <p className="font-semibold text-lg md:text-2xl">
-                    full-stack • machine learning • agentic systems
-                  </p>
-                </div>
-              )}
-            {view === "about" && <About />}
-            {view === "work" && <WorkPage />}
-            {view === "projects" && <ProjectsPage />}
-            {(view === "home" || view === "gacha") && (
-                  <div className="flex flex-col items-center justify-center">
-                    <Gacha
-                      isFullSize={view === "gacha"}
-                      onToggleFullSize={(val) =>
-                        setView(val ? "gacha" : "home")
-                      }
-                    />
-                  </div>
-                )}
+            {activeView === "home" && (
+              <div className="space-y-6">
+                <p className="text-[#0e4749] font-bold text-4xl sm:text-5xl md:text-7xl">
+                  nat's gacha machine!{" "}
+                </p>
+                <p className="font-semibold text-lg md:text-2xl">
+                  full-stack • machine learning • agentic systems
+                </p>
+              </div>
+            )}
+            {activeView === "about" && <About />}
+            {activeView === "work" && <WorkPage />}
+            {activeView === "projects" && <ProjectsPage />}
+            {(activeView === "home" || activeView === "gacha") && (
+              <div className="flex flex-col items-center justify-center">
+                <Gacha
+                  isFullSize={activeView === "gacha"}
+                  onToggleFullSize={(val) => setView(val ? "gacha" : "home")}
+                />
+              </div>
+            )}
           </div>
           <Nav
-            isFullSize={view === "gacha"}
-            onHome={() => setView("home")}
+            isFullSize={activeView === "gacha"}
+            onHome={() => {
+              setView("home");
+              navigate("/");
+            }}
             onGacha={() => setView("gacha")}
             onAbout={() => setView("about")}
             onWork={() => setView("work")}
-            onProjects={() => setView("projects")}
+            onProjects={() => navigate("/projects")}
           />
         </div>
       )}
