@@ -9,19 +9,20 @@ import WorkPage from "./components_2D/WorkPage";
 import ProjectsPage from "./components_2D/ProjectsPage";
 
 function App() {
-  const location = useLocation();
+  const { pathname } = useLocation();
   const navigate = useNavigate();
-  const isProjectsRoute = location.pathname.replace(/\/$/, "") === "/projects";
-  const [isWelcome, setIsWelcome] = useState(() => !isProjectsRoute);
-  const [view, setView] = useState("home");
+
+  // "/" -> home, "/about" -> about, "/projects/packing-planner" -> projects, ...
+  const view = pathname.split("/")[1] || "home";
+
+  // Deep links (anything but "/") skip the welcome splash.
+  const [isWelcome, setIsWelcome] = useState(() => pathname === "/");
 
   useEffect(() => {
-    if (isProjectsRoute) return undefined;
+    if (!isWelcome) return undefined;
     const timer = setTimeout(() => setIsWelcome(false), 3500);
     return () => clearTimeout(timer);
-  }, [isProjectsRoute]);
-
-  const activeView = isProjectsRoute ? "projects" : view;
+  }, [isWelcome]);
 
   // w-full, not w-screen: 100vw includes the scrollbar's width, which is itself
   // enough to make the page scroll sideways once the content is tall.
@@ -35,7 +36,7 @@ function App() {
           {/* Below md the row becomes a column, so the gacha machine lands
               under the heading instead of squeezing in beside it. */}
           <div className="flex flex-col md:flex-row justify-between items-center gap-10 px-6 py-20 md:p-24">
-            {activeView === "home" && (
+            {view === "home" && (
               <div className="space-y-6">
                 <p className="text-[#0e4749] font-bold text-4xl sm:text-5xl md:text-7xl">
                   nat's gacha machine!{" "}
@@ -45,27 +46,24 @@ function App() {
                 </p>
               </div>
             )}
-            {activeView === "about" && <About />}
-            {activeView === "work" && <WorkPage />}
-            {activeView === "projects" && <ProjectsPage />}
-            {(activeView === "home" || activeView === "gacha") && (
+            {view === "about" && <About />}
+            {view === "work" && <WorkPage />}
+            {view === "projects" && <ProjectsPage />}
+            {(view === "home" || view === "gacha") && (
               <div className="flex flex-col items-center justify-center">
                 <Gacha
-                  isFullSize={activeView === "gacha"}
-                  onToggleFullSize={(val) => setView(val ? "gacha" : "home")}
+                  isFullSize={view === "gacha"}
+                  onToggleFullSize={(val) => navigate(val ? "/gacha" : "/")}
                 />
               </div>
             )}
           </div>
           <Nav
-            isFullSize={activeView === "gacha"}
-            onHome={() => {
-              setView("home");
-              navigate("/");
-            }}
-            onGacha={() => setView("gacha")}
-            onAbout={() => setView("about")}
-            onWork={() => setView("work")}
+            isFullSize={view === "gacha"}
+            onHome={() => navigate("/")}
+            onGacha={() => navigate("/gacha")}
+            onAbout={() => navigate("/about")}
+            onWork={() => navigate("/work")}
             onProjects={() => navigate("/projects")}
           />
         </div>
